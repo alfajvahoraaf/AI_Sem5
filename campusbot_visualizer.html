@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBot Visual Lab — d = 5 (24004500210305)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --sidebar: #f8fafc;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #dbeafe;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #111827;
+        --card: #1e293b;
+        --sidebar: #0f172a;
+        --border: #334155;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #334155;
+        --secondary-foreground: #f8fafc;
+        --accent: #1e3a8a;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 md:p-6">
+  <div class="max-w-6xl mx-auto space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">d = 5</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Enrolment: 24004500210305</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Start: S → Goal: C</span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold text-[var(--foreground)]">CampusBot Interactive Visual Lab</h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-0.5">Step-by-step visual simulator for Q1–Q4 using exact paper rules and verified outputs.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Q1(a)/(b)</div>
+          <div class="text-sm font-semibold">11th=65 | s=7</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Q3 Extra Fact</div>
+          <div class="text-sm font-semibold">EF=income_low</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Q4 Params</div>
+          <div class="text-sm font-semibold">L=4 | τ=0.20</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex flex-wrap gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-1.5" role="tablist">
+      <button onclick="switchTab('q2')" id="tab-q2" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-[var(--primary)] text-[var(--primary-foreground)]">Q2: Graph &amp; Search</button>
+      <button onclick="switchTab('q3')" id="tab-q3" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Q3: Forward Chaining</button>
+      <button onclick="switchTab('q4')" id="tab-q4" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Q4: Keyword vs TF-IDF</button>
+      <button onclick="switchTab('q1')" id="tab-q1" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Q1: Marks, Dice &amp; Cards</button>
+    </nav>
+
+    <!-- ==================== PANEL Q2 ==================== -->
+    <section id="panel-q2" class="tab-panel space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- SVG Map -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold">Campus Map (9 Zones, 11 Footpaths)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Alphabetical expansion rule · BFS goal check on pop</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setSearchAlgo('bfs')" id="algo-bfs" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">BFS (Shortest)</button>
+              <button onclick="setSearchAlgo('dfs')" id="algo-dfs" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">DFS (Recursive)</button>
+              <button onclick="setSearchAlgo('all')" id="algo-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">All Paths (6)</button>
+            </div>
+          </div>
+
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-2">
+            <svg id="campus-svg" viewBox="0 0 640 380" class="w-full h-auto"></svg>
+          </div>
+
+          <!-- Step Controls -->
+          <div id="search-controls" class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2">
+              <button onclick="stepSearch(-1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">← Prev</button>
+              <button onclick="togglePlaySearch()" id="btn-play-search" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Play</button>
+              <button onclick="stepSearch(1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Next →</button>
+              <button onclick="resetSearch()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Reset</button>
+            </div>
+            <div id="step-counter" class="text-xs font-semibold text-[var(--muted-foreground)]">Step 0 / 8</div>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Current / Popped</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-500 inline-block"></span> In Queue / Frontier</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Final Path / Goal</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-500 inline-block"></span> Visited</span>
+          </div>
+        </div>
+
+        <!-- Trace & Data Structures -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-3">
+            <h3 class="text-base font-semibold" id="trace-title">BFS Step-by-Step State</h3>
+            <p id="trace-desc" class="text-sm text-[var(--foreground)] bg-[var(--content)] border border-[var(--border)] rounded-xl p-3"></p>
+            <div id="search-metrics" class="grid grid-cols-2 gap-2"></div>
+            <div id="all-paths-list" class="hidden space-y-1.5"></div>
+          </div>
+
+          <!-- Adjacency List vs Matrix Toggle -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">Map Storage Comparison</h3>
+              <div class="flex gap-1">
+                <button onclick="setRepMode('list')" id="rep-list" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Adj List (22)</button>
+                <button onclick="setRepMode('matrix')" id="rep-matrix" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">9×9 Matrix (81)</button>
+              </div>
+            </div>
+            <div id="rep-content" class="text-xs overflow-x-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL Q3 ==================== -->
+    <section id="panel-q3" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: Fact Set + Interactive What-If Toggles -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold">Starting Facts &amp; What-If Sandbox</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">d = 5 → EF = family_income_low</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="selectFactSet('FS1')" id="btn-fs1" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">FS1</button>
+              <button onclick="selectFactSet('FS2')" id="btn-fs2" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">FS2 + EF</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-2">Toggle Starting Facts (test What-If Advisor live):</div>
+            <div id="fact-toggles" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <div class="border-t border-[var(--border)] pt-3">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-2">Targets Status (4 Targets):</div>
+            <div id="targets-grid" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Right: Cycle Trace & Rules -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold">Forward Chaining Cycle Log</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Lowest-numbered eligible rule with new conclusion fires (1 per cycle)</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="stepFC(-1)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">← Prev</button>
+              <button onclick="stepFC(1)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Next Cycle →</button>
+              <button onclick="showAllFC()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Show All</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                <tr>
+                  <th class="p-2.5">Cycle</th>
+                  <th class="p-2.5">Rule</th>
+                  <th class="p-2.5">Conditions (All Known)</th>
+                  <th class="p-2.5">New Fact Derived</th>
+                </tr>
+              </thead>
+              <tbody id="fc-log-body" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+
+          <div id="fc-summary" class="text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 space-y-1"></div>
+
+          <div>
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-2">All 12 Rules Status:</div>
+            <div id="rules-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL Q4 ==================== -->
+    <section id="panel-q4" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Query Picker & Custom Input -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-semibold">Campus FAQ Chatbot Tester (τ = <span id="tau-display">0.20</span>)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click any exam query q1–q5 or type your own question below.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" id="preset-queries"></div>
+
+          <div class="space-y-2">
+            <label for="custom-query" class="text-xs font-semibold text-[var(--muted-foreground)] block">Query Text:</label>
+            <input id="custom-query" type="text" value="library hours on weekend" oninput="runChatbot(this.value)"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-[var(--muted-foreground)]">Similarity Threshold τ (d=5 gives 0.20)</span>
+              <button onclick="resetTau()" class="text-xs underline text-[var(--muted-foreground)]">Reset 0.20</button>
+            </div>
+            <input id="tau-slider" type="range" min="0" max="0.8" step="0.05" value="0.20" oninput="updateTau(this.value)" class="w-full" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-2 pt-1">
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">Version 1: Keyword Bot</div>
+              <div id="kw-answer" class="text-sm font-semibold mt-1"></div>
+              <div id="kw-reason" class="text-xs text-[var(--muted-foreground)] mt-0.5"></div>
+            </div>
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">Version 2: TF-IDF + Cosine Similarity</div>
+              <div id="tf-answer" class="text-sm font-semibold mt-1"></div>
+              <div id="tf-reason" class="text-xs text-[var(--muted-foreground)] mt-0.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Similarity Bars + Comparison Table -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-3">
+            <h3 class="text-base font-semibold">Cosine Similarity Scores Across FAQ Bank (D1–D6)</h3>
+            <div id="sim-bars" class="space-y-2.5"></div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-2">
+            <h3 class="text-sm font-semibold">Verified Exam Summary Table (q1–q5, τ = 0.20)</h3>
+            <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                  <tr>
+                    <th class="p-2">Query</th>
+                    <th class="p-2">Keyword</th>
+                    <th class="p-2">TF-IDF</th>
+                    <th class="p-2">Max Sim</th>
+                    <th class="p-2">Better Bot</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  <tr><td class="p-2 font-medium">q1: library hours on weekend</td><td class="p-2 text-rose-500">Fallback</td><td class="p-2 text-emerald-500 font-semibold">D1</td><td class="p-2">0.7746</td><td class="p-2 font-semibold">TF-IDF</td></tr>
+                  <tr><td class="p-2 font-medium">q2: Is there WI-FI in the hostel</td><td class="p-2 text-rose-500">D3</td><td class="p-2 text-emerald-500 font-semibold">D4</td><td class="p-2">0.5164</td><td class="p-2 font-semibold">TF-IDF</td></tr>
+                  <tr><td class="p-2 font-medium">q3: bus pass charges</td><td class="p-2">D5</td><td class="p-2">D5</td><td class="p-2">0.8018</td><td class="p-2">Both</td></tr>
+                  <tr><td class="p-2 font-medium">q4: cafeteria menu today</td><td class="p-2">Fallback</td><td class="p-2">Fallback</td><td class="p-2">0.0000</td><td class="p-2">Both</td></tr>
+                  <tr><td class="p-2 font-medium">q5: how do i apply for a hostel room</td><td class="p-2">D3</td><td class="p-2">D3</td><td class="p-2">0.8697</td><td class="p-2">Both</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL Q1 ==================== -->
+    <section id="panel-q1" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Q1(a) Student Marks -->
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-semibold">Q1(a). Student Marks (S11 = 40 + 5×5 = 65)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Avg: 65.09 | Max: 91 (S04) | Min: 38 (S06) | Pass: 90.91%</p>
+            </div>
+          </div>
+          <div id="marks-bars" class="space-y-1.5"></div>
+          <div class="text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
+            Grade Counts: <strong>A+: 1</strong> · <strong>A: 3</strong> · <strong>B: 5</strong> · <strong>C: 1</strong> · <strong>F: 1</strong>
+          </div>
+        </div>
+
+        <!-- Q1(b) Dice 6x6 Grid + Q1(c) Cards -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-semibold">Q1(b). Two Fair Dice (36 Outcomes, s = 7)</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Mean = 7.000000 | Pop. Variance = 5.833333</p>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <button onclick="setDiceFilter('eq')" id="dice-eq" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">sum = 7 (6/36)</button>
+                <button onclick="setDiceFilter('ge')" id="dice-ge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">sum ≥ 7 (21/36)</button>
+                <button onclick="setDiceFilter('dbl')" id="dice-dbl" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">doubles (6/36)</button>
+              </div>
+            </div>
+            <div id="dice-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-2">
+            <h2 class="text-base font-semibold">Q1(c). 52 Playing Cards Summary</h2>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
+                <div class="text-[var(--muted-foreground)]">P(Heart)</div>
+                <div class="text-sm font-semibold">13/52 = 1/4 (0.2500)</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
+                <div class="text-[var(--muted-foreground)]">P(King)</div>
+                <div class="text-sm font-semibold">4/52 = 1/13 (0.0769)</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
+                <div class="text-[var(--muted-foreground)]">P(King or Heart)</div>
+                <div class="text-sm font-semibold">16/52 = 4/13 (0.3077)</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
+                <div class="text-[var(--muted-foreground)]">P(2nd ♥ | 1st ♥, no repl.)</div>
+                <div class="text-sm font-semibold">12/51 = 4/17 (0.2353)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ==================== TABS ====================
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + id).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      });
+      document.getElementById('tab-' + id).className = 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-[var(--primary)] text-[var(--primary-foreground)]';
+    }
+
+    // ==================== Q2: GRAPH & SEARCH ====================
+    const zones = ['A', 'C', 'H', 'K', 'L', 'M', 'R', 'S', 'T'];
+    const zoneNames = {
+      M: 'Main Gate', A: 'Admin Block', L: 'Central Library',
+      C: 'Computer Lab', H: 'Hostel', S: 'Sports Complex',
+      T: 'Cafeteria', K: 'Seminar Hall', R: 'Research Center'
+    };
+    const pos = {
+      M: { x: 95, y: 110 },
+      A: { x: 235, y: 70 },
+      L: { x: 350, y: 170 },
+      C: { x: 390, y: 65 },
+      K: { x: 545, y: 95 },
+      R: { x: 545, y: 245 },
+      T: { x: 350, y: 295 },
+      S: { x: 185, y: 300 },
+      H: { x: 95, y: 230 }
+    };
+    const footpaths = [
+      ['M', 'A'], ['M', 'H'], ['A', 'L'], ['A', 'C'],
+      ['L', 'C'], ['L', 'T'], ['C', 'K'], ['H', 'S'],
+      ['S', 'T'], ['K', 'R'], ['T', 'R']
+    ];
+    const adj = {};
+    zones.forEach(z => adj[z] = []);
+    footpaths.forEach(([u, v]) => { adj[u].push(v); adj[v].push(u); });
+    zones.forEach(z => adj[z].sort());
+
+    // Precompute BFS steps (checking goal on pop, counting goal)
+    function buildBfsSteps() {
+      const steps = [];
+      const queue = [{ node: 'S', path: ['S'], lvl: 0 }];
+      const visited = new Set(['S']);
+      let popped = 0;
+      let maxQ = 1;
+      const visitOrder = [];
+
+      steps.push({
+        current: null,
+        queue: queue.map(x => x.node),
+        visited: Array.from(visited),
+        popped,
+        maxQ,
+        finalPath: null,
+        desc: 'Initial state: Queue = [S], Visited = {S}. Start = S, Goal = C.'
+      });
+
+      while (queue.length > 0) {
+        if (queue.length > maxQ) maxQ = queue.length;
+        const { node, path, lvl } = queue.shift();
+        popped += 1;
+        visitOrder.push(node);
+
+        if (node === 'C') {
+          steps.push({
+            current: node,
+            queue: queue.map(x => x.node),
+            visited: Array.from(visited),
+            popped,
+            maxQ,
+            finalPath: path,
+            desc: `Popped ${node} (Level ${lvl}, Pop #${popped}). Goal C reached! Shortest path: ${path.join(' -> ')} (3 edges).`
+          });
+          break;
+        }
+
+        const added = [];
+        for (const nbr of adj[node]) {
+          if (!visited.has(nbr)) {
+            visited.add(nbr);
+            queue.push({ node: nbr, path: [...path, nbr], lvl: lvl + 1 });
+            added.push(nbr);
+          }
+        }
+        if (queue.length > maxQ) maxQ = queue.length;
+
+        steps.push({
+          current: node,
+          queue: queue.map(x => x.node),
+          visited: Array.from(visited),
+          popped,
+          maxQ,
+          finalPath: null,
+          desc: `Popped ${node} (Level ${lvl}, Pop #${popped}). Alphabetical neighbours: [${adj[node].join(', ')}]. Enqueued: [${added.join(', ') || 'none'}].`
+        });
+      }
+      return steps;
+    }
+
+    // Precompute DFS steps
+    function buildDfsSteps() {
+      const steps = [];
+      const visited = new Set();
+      const visitOrder = [];
+      let foundPath = null;
+
+      steps.push({
+        current: null,
+        queue: ['S'],
+        visited: [],
+        popped: 0,
+        maxQ: 1,
+        finalPath: null,
+        desc: 'Initial state for recursive DFS from Start = S to Goal = C.'
+      });
+
+      function dfs(node, path) {
+        visited.add(node);
+        visitOrder.push(node);
+        if (node === 'C') {
+          foundPath = path;
+          steps.push({
+            current: node,
+            queue: [],
+            visited: Array.from(visited),
+            popped: visitOrder.length,
+            maxQ: path.length,
+            finalPath: path,
+            desc: `Visited ${node}. Goal C reached! DFS path: ${path.join(' -> ')} (4 edges).`
+          });
+          return true;
+        }
+        steps.push({
+          current: node,
+          queue: adj[node].filter(n => !visited.has(n)),
+          visited: Array.from(visited),
+          popped: visitOrder.length,
+          maxQ: path.length,
+          finalPath: null,
+          desc: `Entered dfs(${node}). Alphabetical unvisited neighbours: [${adj[node].filter(n => !visited.has(n)).join(', ')}].`
+        });
+        for (const nbr of adj[node]) {
+          if (!visited.has(nbr)) {
+            if (dfs(nbr, [...path, nbr])) return true;
+          }
+        }
+        return false;
+      }
+      dfs('S', ['S']);
+      return steps;
+    }
+
+    // Precompute All Paths (21 calls, 6 paths)
+    function computeAllPaths() {
+      let calls = 0;
+      const found = [];
+      function allPaths(node, goal, path) {
+        calls += 1;
+        const nextPath = [...path, node];
+        if (node === goal) {
+          found.push(nextPath);
+          return;
+        }
+        for (const nbr of adj[node]) {
+          if (!nextPath.includes(nbr)) {
+            allPaths(nbr, goal, nextPath);
+          }
+        }
+      }
+      allPaths('S', 'C', []);
+      return { found, calls };
+    }
+
+    const bfsSteps = buildBfsSteps();
+    const dfsSteps = buildDfsSteps();
+    const allPathsData = computeAllPaths();
+
+    let currentAlgo = 'bfs';
+    let currentStep = 0;
+    let selectedPathIdx = 4; // shortest path S->T->L->C
+    let playTimer = null;
+    let repMode = 'list';
+
+    function setSearchAlgo(algo) {
+      stopPlay();
+      currentAlgo = algo;
+      currentStep = 0;
+      ['bfs', 'dfs', 'all'].forEach(a => {
+        document.getElementById('algo-' + a).className = a === algo
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]';
+      });
+      document.getElementById('search-controls').classList.toggle('hidden', algo === 'all');
+      document.getElementById('all-paths-list').classList.toggle('hidden', algo !== 'all');
+      renderSearch();
+    }
+
+    function stepSearch(delta) {
+      const steps = currentAlgo === 'bfs' ? bfsSteps : dfsSteps;
+      currentStep = Math.max(0, Math.min(steps.length - 1, currentStep + delta));
+      renderSearch();
+    }
+
+    function resetSearch() {
+      stopPlay();
+      currentStep = 0;
+      renderSearch();
+    }
+
+    function stopPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      document.getElementById('btn-play-search').textContent = 'Play';
+    }
+
+    function togglePlaySearch() {
+      if (playTimer) {
+        stopPlay();
+        return;
+      }
+      const steps = currentAlgo === 'bfs' ? bfsSteps : dfsSteps;
+      if (currentStep >= steps.length - 1) currentStep = 0;
+      document.getElementById('btn-play-search').textContent = 'Pause';
+      playTimer = setInterval(() => {
+        if (currentStep < steps.length - 1) {
+          currentStep += 1;
+          renderSearch();
+        } else {
+          stopPlay();
+        }
+      }, 900);
+    }
+
+    function selectAllPath(idx) {
+      selectedPathIdx = idx;
+      renderSearch();
+    }
+
+    function renderSearch() {
+      const svg = document.getElementById('campus-svg');
+      let state;
+      if (currentAlgo === 'all') {
+        const p = allPathsData.found[selectedPathIdx];
+        state = {
+          current: null,
+          queue: [],
+          visited: p,
+          popped: 21,
+          maxQ: 6,
+          finalPath: p,
+          desc: `All Simple Paths: 6 paths found in 21 recursive calls. Highlighting Path ${selectedPathIdx + 1}: ${p.join(' -> ')} (${p.length - 1} edges).`
+        };
+        document.getElementById('trace-title').textContent = 'All Simple Paths (all_paths)';
+        document.getElementById('all-paths-list').innerHTML = allPathsData.found.map((pt, i) => `
+          <button onclick="selectAllPath(${i})" class="w-full text-left px-3 py-1.5 rounded-lg text-xs border transition ${i === selectedPathIdx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]'}">
+            Path ${i + 1} (${pt.length - 1} edges): ${pt.join(' → ')}
+            ${pt.length === 4 ? ' ★ Shortest' : pt.length === 9 ? ' ◆ Longest' : ''}
+          </button>
+        `).join('');
+      } else {
+        const steps = currentAlgo === 'bfs' ? bfsSteps : dfsSteps;
+        state = steps[currentStep];
+        document.getElementById('step-counter').textContent = `Step ${currentStep} / ${steps.length - 1}`;
+        document.getElementById('trace-title').textContent = currentAlgo === 'bfs' ? 'BFS Step-by-Step State' : 'Recursive DFS Step-by-Step State';
+      }
+
+      document.getElementById('trace-desc').textContent = state.desc;
+
+      if (currentAlgo === 'all') {
+        document.getElementById('search-metrics').innerHTML = `
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Total Paths</div>
+            <div class="text-base font-bold">6</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">all_paths() Calls</div>
+            <div class="text-base font-bold">21</div>
+          </div>
+        `;
+      } else {
+        document.getElementById('search-metrics').innerHTML = `
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">${currentAlgo === 'bfs' ? 'Queue' : 'Next Unvisited'}</div>
+            <div class="text-xs font-semibold mt-0.5">[${state.queue.join(', ') || 'empty'}]</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">${currentAlgo === 'bfs' ? 'Popped / Max Queue' : 'Visited Count'}</div>
+            <div class="text-xs font-semibold mt-0.5">${currentAlgo === 'bfs' ? `${state.popped} popped · max ${state.maxQ}` : `${state.popped} visited`}</div>
+          </div>
+        `;
+      }
+
+      // Draw SVG edges and nodes
+      const pathEdges = new Set();
+      if (state.finalPath) {
+        for (let i = 0; i < state.finalPath.length - 1; i++) {
+          const a = state.finalPath[i], b = state.finalPath[i + 1];
+          pathEdges.add([a, b].sort().join('-'));
+        }
+      }
+
+      let html = '';
+      footpaths.forEach(([u, v]) => {
+        const key = [u, v].sort().join('-');
+        const isPath = pathEdges.has(key);
+        html += `<line x1="${pos[u].x}" y1="${pos[u].y}" x2="${pos[v].x}" y2="${pos[v].y}" stroke="${isPath ? '#10b981' : 'currentColor'}" stroke-opacity="${isPath ? '1' : '0.28'}" stroke-width="${isPath ? '4.5' : '2'}" stroke-linecap="round" />`;
+      });
+
+      zones.forEach(z => {
+        const { x, y } = pos[z];
+        let fill = '#64748b';
+        let ring = 'transparent';
+        if (state.finalPath && state.finalPath.includes(z)) {
+          fill = '#10b981';
+        } else if (state.current === z) {
+          fill = '#f59e0b';
+          ring = '#fef3c7';
+        } else if (state.queue.includes(z)) {
+          fill = '#0ea5e9';
+        } else if (state.visited.includes(z)) {
+          fill = '#475569';
+        }
+        const badge = z === 'S' ? 'START' : z === 'C' ? 'GOAL' : '';
+        html += `
+          <g>
+            <circle cx="${x}" cy="${y}" r="24" fill="${fill}" stroke="${ring !== 'transparent' ? ring : '#ffffff'}" stroke-width="2.5" />
+            <text x="${x}" y="${y + 5}" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">${z}</text>
+            <text x="${x}" y="${y + 39}" text-anchor="middle" fill="currentColor" font-size="12" font-weight="500">${zoneNames[z]}</text>
+            ${badge ? `<text x="${x}" y="${y - 30}" text-anchor="middle" fill="${z === 'S' ? '#0ea5e9' : '#10b981'}" font-size="12" font-weight="700">${badge}</text>` : ''}
+          </g>
+        `;
+      });
+      svg.innerHTML = html;
+    }
+
+    function setRepMode(mode) {
+      repMode = mode;
+      document.getElementById('rep-list').className = mode === 'list'
+        ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+        : 'px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]';
+      document.getElementById('rep-matrix').className = mode === 'matrix'
+        ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+        : 'px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]';
+      renderRep();
+    }
+
+    function renderRep() {
+      const el = document.getElementById('rep-content');
+      if (repMode === 'list') {
+        el.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${zones.map(z =>
+          `<div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1.5"><strong>${z}</strong> (deg ${adj[z].length}): [${adj[z].join(', ')}]</div>`
+        ).join('')}</div>`;
+      } else {
+        let tbl = `<table class="w-full text-center border-collapse"><thead><tr><th class="p-1 border border-[var(--border)]"></th>${zones.map(z => `<th class="p-1 border border-[var(--border)] bg-[var(--content)]">${z}</th>`).join('')}</tr></thead><tbody>`;
+        zones.forEach(r => {
+          tbl += `<tr><th class="p-1 border border-[var(--border)] bg-[var(--content)]">${r}</th>`;
+          zones.forEach(c => {
+            const v = adj[r].includes(c) ? 1 : 0;
+            tbl += `<td class="p-1 border border-[var(--border)] ${v ? 'font-bold text-emerald-500' : 'text-[var(--muted-foreground)]'}">${v}</td>`;
+          });
+          tbl += `</tr>`;
+        });
+        tbl += `</tbody></table>`;
+        el.innerHTML = tbl;
+      }
+    }
+
+    // ==================== Q3: FORWARD CHAINING ====================
+    const rules = [
+      [1, ['fees_paid', 'id_card_issued'], 'enrolled_student'],
+      [2, ['enrolled_student', 'attendance_75'], 'exam_eligible'],
+      [3, ['enrolled_student', 'cgpa_8_plus'], 'merit_candidate'],
+      [4, ['merit_candidate', 'family_income_low'], 'scholarship_eligible'],
+      [5, ['enrolled_student', 'hostel_application'], 'hostel_candidate'],
+      [6, ['hostel_candidate', 'no_disciplinary_case'], 'hostel_allotted'],
+      [7, ['hostel_allotted', 'mess_fees_paid'], 'mess_access'],
+      [8, ['exam_eligible', 'no_library_dues'], 'hall_ticket_issued'],
+      [9, ['scholarship_eligible', 'bank_verified'], 'scholarship_disbursed'],
+      [10, ['merit_candidate', 'research_interest'], 'research_lab_access'],
+      [11, ['hall_ticket_issued', 'lab_slip_signed'], 'practical_exam_allowed'],
+      [12, ['hostel_allotted', 'sports_registration'], 'sports_complex_pass']
+    ];
+    const allStartingFacts = [
+      'attendance_75', 'bank_verified', 'cgpa_8_plus', 'family_income_low',
+      'fees_paid', 'hostel_application', 'id_card_issued', 'lab_slip_signed',
+      'mess_fees_paid', 'no_disciplinary_case', 'no_library_dues',
+      'research_interest', 'sports_registration'
+    ];
+    const fs1Default = new Set(['fees_paid', 'id_card_issued', 'attendance_75', 'cgpa_8_plus', 'family_income_low', 'bank_verified', 'no_library_dues']);
+    const fs2Default = new Set(['fees_paid', 'id_card_issued', 'hostel_application', 'no_disciplinary_case', 'mess_fees_paid', 'attendance_75', 'lab_slip_signed', 'sports_registration', 'family_income_low']);
+    const fcTargets = ['scholarship_disbursed', 'hall_ticket_issued', 'practical_exam_allowed', 'mess_access'];
+
+    let activeFacts = new Set(fs1Default);
+    let currentPresetFS = 'FS1';
+    let fcShowCycles = 999;
+
+    function runForwardChain(initSet) {
+      const known = new Set(initSet);
+      const log = [];
+      const fired = new Set();
+      let cycle = 0;
+      while (true) {
+        let didFire = false;
+        for (const [rNum, conds, concl] of rules) {
+          if (conds.every(c => known.has(c)) && !known.has(concl)) {
+            cycle += 1;
+            known.add(concl);
+            fired.add(rNum);
+            log.push({ cycle, rNum, conds, concl });
+            didFire = true;
+            break;
+          }
+        }
+        if (!didFire) break;
+      }
+      return { known, log, fired, cycles: cycle };
+    }
+
+    function selectFactSet(name) {
+      currentPresetFS = name;
+      activeFacts = new Set(name === 'FS1' ? fs1Default : fs2Default);
+      fcShowCycles = 999;
+      document.getElementById('btn-fs1').className = name === 'FS1'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]';
+      document.getElementById('btn-fs2').className = name === 'FS2'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]';
+      renderFC();
+    }
+
+    function toggleFact(fact) {
+      if (activeFacts.has(fact)) activeFacts.delete(fact);
+      else activeFacts.add(fact);
+      fcShowCycles = 999;
+      renderFC();
+    }
+
+    function stepFC(delta) {
+      const res = runForwardChain(activeFacts);
+      if (fcShowCycles > res.log.length) fcShowCycles = 0;
+      fcShowCycles = Math.max(0, Math.min(res.log.length, fcShowCycles + delta));
+      renderFC();
+    }
+
+    function showAllFC() {
+      fcShowCycles = 999;
+      renderFC();
+    }
+
+    function renderFC() {
+      const res = runForwardChain(activeFacts);
+      const shownLog = res.log.slice(0, fcShowCycles);
+      const partialKnown = new Set(activeFacts);
+      shownLog.forEach(item => partialKnown.add(item.concl));
+      const partialFired = new Set(shownLog.map(item => item.rNum));
+
+      document.getElementById('fact-toggles').innerHTML = allStartingFacts.map(f => {
+        const on = activeFacts.has(f);
+        return `<button onclick="toggleFact('${f}')" class="text-left px-2.5 py-1.5 rounded-lg text-xs border transition flex items-center justify-between ${on ? 'bg-emerald-500/15 border-emerald-500/50 font-semibold' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">
+          <span>${f}</span><span>${on ? '✓' : '+'}</span>
+        </button>`;
+      }).join('');
+
+      document.getElementById('fc-log-body').innerHTML = shownLog.length === 0
+        ? `<tr><td colspan="4" class="p-3 text-center text-[var(--muted-foreground)]">Cycle 0 — click "Next Cycle" to step forward.</td></tr>`
+        : shownLog.map(item => `
+          <tr>
+            <td class="p-2.5 font-semibold">${item.cycle}</td>
+            <td class="p-2.5 font-semibold text-sky-500">R${item.rNum}</td>
+            <td class="p-2.5">${item.conds.join(', ')}</td>
+            <td class="p-2.5 font-semibold text-emerald-500">${item.concl}</td>
+          </tr>
+        `).join('');
+
+      const unused = allStartingFacts.filter(f => !activeFacts.has(f));
+      document.getElementById('targets-grid').innerHTML = fcTargets.map(t => {
+        const ok = partialKnown.has(t);
+        let hint = '';
+        if (!res.known.has(t)) {
+          const singleFixes = unused.filter(u => {
+            const testSet = new Set(activeFacts);
+            testSet.add(u);
+            return runForwardChain(testSet).known.has(t);
+          });
+          hint = singleFixes.length > 0 ? `Add 1 fact: ${singleFixes.join(' or ')}` : 'needs 2 or more facts';
+        }
+        return `<div class="bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold">${t}</div>
+            ${hint ? `<div class="text-xs text-[var(--muted-foreground)]">${hint}</div>` : ''}
+          </div>
+          <span class="px-2 py-0.5 rounded-md text-xs font-bold ${ok ? 'bg-emerald-500/20 text-emerald-500' : 'bg-rose-500/20 text-rose-500'}">${ok ? 'DERIVED' : 'NOT DERIVED'}</span>
+        </div>`;
+      }).join('');
+
+      const neverFired = rules.filter(([n]) => !partialFired.has(n)).map(([n]) => 'R' + n);
+      document.getElementById('fc-summary').innerHTML = `
+        <div><strong>Cycles Run:</strong> ${shownLog.length} / ${res.cycles} total firing cycles</div>
+        <div><strong>Rules Not Fired Yet:</strong> ${neverFired.join(', ') || 'None'}</div>
+      `;
+
+      document.getElementById('rules-grid').innerHTML = rules.map(([n, conds, concl]) => {
+        const isFired = partialFired.has(n);
+        return `<div class="px-2.5 py-1.5 rounded-lg border ${isFired ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">
+          <strong>R${n}:</strong> ${conds.join(' ∧ ')} → <strong>${concl}</strong>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== Q4: KEYWORD VS TF-IDF ====================
+    const faqs = {
+      D1: 'What are the library opening hours and weekend timings?',
+      D2: 'How do I pay semester tuition fees and get fee receipt?',
+      D3: 'How do I apply for a hostel room and what are the hostel rules?',
+      D4: 'How can I connect to the campus WI-FI network?',
+      D5: 'Where can I get a bus pass and what are the college bus routes?',
+      D6: 'Which scholarships are available and how do I apply?'
+    };
+    const presetQueries = [
+      { id: 'q1', text: 'library hours on weekend' },
+      { id: 'q2', text: 'Is there WI-FI in the hostel' },
+      { id: 'q3', text: 'bus pass charges' },
+      { id: 'q4', text: 'cafeteria menu today' },
+      { id: 'q5', text: 'how do i apply for a hostel room' }
+    ];
+    const keywordRules = [
+      ['timing', 'D1'], ['fee', 'D2'], ['hostel', 'D3'],
+      ['wifi', 'D4'], ['bus', 'D5'], ['scholarship', 'D6']
+    ];
+    const stopWords = new Set(['what', 'are', 'the', 'and', 'how', 'do', 'i', 'for', 'a', 'can', 'to', 'where', 'get', 'which', 'is', 'there', 'in', 'on']);
+
+    function tokenize(text) {
+      const m = text.toLowerCase().match(/[a-z0-9_]{2,}/g) || [];
+      return m.filter(w => !stopWords.has(w));
+    }
+
+    const docIds = Object.keys(faqs);
+    const docTokens = docIds.map(id => tokenize(faqs[id]));
+    const vocab = Array.from(new Set(docTokens.flat())).sort();
+    const N = docIds.length;
+    const idf = {};
+    vocab.forEach(term => {
+      const df = docTokens.filter(toks => toks.includes(term)).length;
+      idf[term] = Math.log((1 + N) / (1 + df)) + 1; // sklearn smooth_idf=True
+    });
+
+    function tfidfVec(tokens) {
+      const tf = {};
+      tokens.forEach(t => { if (idf[t] !== undefined) tf[t] = (tf[t] || 0) + 1; });
+      const vec = {};
+      let normSq = 0;
+      for (const [t, count] of Object.entries(tf)) {
+        const w = count * idf[t];
+        vec[t] = w;
+        normSq += w * w;
+      }
+      const norm = Math.sqrt(normSq);
+      if (norm > 0) {
+        for (const t of Object.keys(vec)) vec[t] /= norm;
+      }
+      return { vec, norm };
+    }
+
+    const docVecs = docTokens.map(toks => tfidfVec(toks).vec);
+    let tauVal = 0.20;
+
+    function initQ4() {
+      document.getElementById('preset-queries').innerHTML = presetQueries.map(q =>
+        `<button onclick="pickQuery('${q.text.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)]">${q.id}: ${q.text}</button>`
+      ).join('');
+      runChatbot(document.getElementById('custom-query').value);
+    }
+
+    function pickQuery(txt) {
+      document.getElementById('custom-query').value = txt;
+      runChatbot(txt);
+    }
+
+    function updateTau(v) {
+      tauVal = parseFloat(v);
+      document.getElementById('tau-display').textContent = tauVal.toFixed(2);
+      runChatbot(document.getElementById('custom-query').value);
+    }
+
+    function resetTau() {
+      document.getElementById('tau-slider').value = '0.20';
+      updateTau(0.20);
+    }
+
+    function runChatbot(query) {
+      const ql = query.toLowerCase();
+      let kwMatch = null;
+      for (const [kw, docId] of keywordRules) {
+        if (ql.includes(kw)) {
+          kwMatch = { kw, docId };
+          break;
+        }
+      }
+      if (kwMatch) {
+        document.getElementById('kw-answer').textContent = `${kwMatch.docId}: ${faqs[kwMatch.docId]}`;
+        document.getElementById('kw-reason').textContent = `Matched keyword '${kwMatch.kw}' via substring check.`;
+      } else {
+        document.getElementById('kw-answer').textContent = 'Fallback Reply';
+        document.getElementById('kw-reason').textContent = 'None of [timing, fee, hostel, wifi, bus, scholarship] matched.';
+      }
+
+      const qToks = tokenize(query);
+      const { vec: qVec, norm: qNorm } = tfidfVec(qToks);
+      const sims = docVecs.map((dv, idx) => {
+        if (qNorm === 0) return 0;
+        let dot = 0;
+        for (const [t, w] of Object.entries(qVec)) {
+          if (dv[t]) dot += w * dv[t];
+        }
+        return dot;
+      });
+
+      let bestIdx = 0;
+      sims.forEach((s, i) => { if (s > sims[bestIdx]) bestIdx = i; });
+      const bestSim = sims[bestIdx];
+
+      if (qNorm === 0 || bestSim < tauVal) {
+        document.getElementById('tf-answer').textContent = 'Fallback Reply';
+        document.getElementById('tf-reason').textContent = qNorm === 0
+          ? 'All-zero query vector handled safely (similarity = 0.0000).'
+          : `Highest similarity ${bestSim.toFixed(4)} is below threshold τ = ${tauVal.toFixed(2)}.`;
+      } else {
+        const bestDoc = docIds[bestIdx];
+        document.getElementById('tf-answer').textContent = `${bestDoc}: ${faqs[bestDoc]}`;
+        document.getElementById('tf-reason').textContent = `Cosine similarity = ${bestSim.toFixed(4)} (≥ τ = ${tauVal.toFixed(2)}). Tokens: [${qToks.join(', ')}]`;
+      }
+
+      document.getElementById('sim-bars').innerHTML = docIds.map((id, i) => {
+        const s = sims[i];
+        const pct = Math.min(100, Math.round(s * 100));
+        const isBest = i === bestIdx && s >= tauVal && qNorm > 0;
+        return `<div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="${isBest ? 'font-bold text-emerald-500' : 'text-[var(--foreground)]'}"><strong>${id}:</strong> ${faqs[id]}</span>
+            <span class="font-semibold ml-2">${s.toFixed(4)}</span>
+          </div>
+          <div class="w-full h-2.5 bg-[var(--content)] rounded-full overflow-hidden border border-[var(--border)]">
+            <div class="h-full ${isBest ? 'bg-emerald-500' : 'bg-sky-500'}" style="width:${pct}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== Q1: MARKS, DICE & CARDS ====================
+    const studentMarks = [
+      ['S01', 45, 'C'], ['S02', 78, 'A'], ['S03', 62, 'B'], ['S04', 91, 'A+'],
+      ['S05', 55, 'B'], ['S06', 38, 'F'], ['S07', 84, 'A'], ['S08', 67, 'B'],
+      ['S09', 72, 'A'], ['S10', 59, 'B'], ['S11', 65, 'B']
+    ];
+
+    function renderQ1Marks() {
+      document.getElementById('marks-bars').innerHTML = studentMarks.map(([id, m, g]) => {
+        const color = g === 'F' ? 'bg-rose-500' : g === 'A+' ? 'bg-emerald-500' : 'bg-sky-500';
+        return `<div class="flex items-center gap-2 text-xs">
+          <span class="w-8 font-semibold">${id}</span>
+          <div class="flex-1 h-4 bg-[var(--content)] rounded-md overflow-hidden border border-[var(--border)]">
+            <div class="h-full ${color}" style="width:${m}%"></div>
+          </div>
+          <span class="w-16 text-right font-semibold">${m} (${g})</span>
+        </div>`;
+      }).join('');
+    }
+
+    function setDiceFilter(mode) {
+      ['eq', 'ge', 'dbl'].forEach(m => {
+        document.getElementById('dice-' + m).className = m === mode
+          ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]';
+      });
+      let html = `<div class="p-1.5 font-semibold text-[var(--muted-foreground)]">d1\\d2</div>`;
+      for (let d2 = 1; d2 <= 6; d2++) html += `<div class="p-1.5 font-semibold bg-[var(--content)] rounded">${d2}</div>`;
+      for (let d1 = 1; d1 <= 6; d1++) {
+        html += `<div class="p-1.5 font-semibold bg-[var(--content)] rounded">${d1}</div>`;
+        for (let d2 = 1; d2 <= 6; d2++) {
+          const sum = d1 + d2;
+          const match = (mode === 'eq' && sum === 7) || (mode === 'ge' && sum >= 7) || (mode === 'dbl' && d1 === d2);
+          html += `<div class="p-1.5 rounded border ${match ? 'bg-emerald-500/20 border-emerald-500 font-bold text-emerald-500' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">${sum}</div>`;
+        }
+      }
+      document.getElementById('dice-grid').innerHTML = html;
+    }
+
+    // Boot
+    renderSearch();
+    renderRep();
+    renderFC();
+    initQ4();
+    renderQ1Marks();
+    setDiceFilter('eq');
+  </script>
+</body>
+</html>

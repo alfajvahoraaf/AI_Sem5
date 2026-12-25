@@ -1,0 +1,234 @@
+important Candidate instructions
+1. Your varient digit is the last digit of your enrolment number. Ex : if your enrolment number ends with ...457,
+then d = 7. write your d in the box above and in the first line of your notebook file. every answer must be solved 
+with your own d. an answer solved with any other d gets 0 marks.
+2. AI tools are allowed. you must submit two files : Set1_<EnrolNo>.ipynb and prompts_log.txt. if the prompt 
+prompts_log is missing, you can get 50% of the marks.
+3. The rules written in this paper (expansion order, tie - breaking, accounting rule) are final. if the Ai 
+tool gives you code that works in some other way, you must correct it. code that does not follow not follow 
+these rules gets 0 marks.
+4.Every comparison, note and table in your answer must use the output that your own program printed.
+
+
+Scenario: CampusBot -- Smart University Campus & Library Assistant
+
+A university campus uses an assistent called CampusBot for students and visitors. The campus has 9 Zone.
+Every footpath can be walked in both directions 
+
+Zones: M:-Main Gate | A:-Admin Block | L:-Cenetral Library | C:-Computer Lab Block | H:-Hostel |
+S:- Sports Complex | T:-Cafeteria | K:- Seminar Hall | R:-Research Center
+
+Footpaths: M-A | M-H | A-L | A-C | L-C | L-T | C-K | H-S | S-T | K-R | T-R
+
+Neighbour Expansion Rule:- In every algorithm, visit the neighbours in alphabetical order of the zone code
+(A first, then C, then H, and so on).
+
+Accounting Rule: BFS- count a zone every time it is taken out of the queue, and count the goal also 
+(the goal is checked when it is taken out). 
+Recursion - count every call of all_paths(), including the calls that reach the goal.
+
+varient Table (Start -> Goal):- d=0: M->R | d=1: H->K | d=2: S->A | d=3: M->K | d=4: H->L | d=5: S->C |
+d=6: A->R | d=7: H->R | d=8: M->T | d=9: S->K |
+
+Before we start:- How to use your digit d (worked example)
+Your d is the last digit of your Enrolment Number. the same d is used at six places in this paper.
+here is a full example fro a student whose Enrolment Number ends with 7, so d = 7:
+
+example:-
+Q-1(a): 11th mark = 40 + (5 * 7) = 75
+Q-1(b): s = d + 2 = 9
+Q-2:from the varient Tabel, start = H and goal = R
+Q-3:d mod 4 = 3, so the extra fact EF = research_interest
+q-4(a):L = 4 + (7 mod 5) = 6, so print the words of 6 letters 
+q-4(c):tau = 0.10 + 0.05 * (7 mod 3) = 0.15
+
+your d is most probably diffrent. everywhere in this paper use YOUR OWN d. Write your d at the top 
+your notebook file and in comment line of your code.
+
+Practical Performance :-
+
+Q1. student marks, dice and playing cards :-
+
+(a). Student result checker.
+
+Marks of 11 students : the first 10 are [45,78,62,91,55,38,84,67,72,59] and the 11th is 40 + (5 * d). 
+the students are S01 to S11.
+
+grades: 85 or more = A+ | 70 to 84 = A | 40 to 54 = c | below 40 = F. the grade must be given by a function
+grade(m).
+
+rules: use only for loops and your own functions.sum(),max(),min() and pandas are not allowed.
+
+required output:
+1. A class report: one line students with ID, marjs and grade.
+2. The class average, with 2 digits after the point.
+3. The highest mark and the lowest mark, each with the student ID.
+4. The pass percentage (page grade except F).
+5. A dictionary with the number of students in each grade.
+6. The grade returned for these six marks: 84,85,39,40,69,70.
+
+(b). Two fair dice. Take s = d + 2.
+
+rules: build all 36 outcomes in your code. find every chance by counting these outcomes, not by a formula.
+find hte mean and the population variance with your own loops first, and then check them with statistics.
+mean and statistics.pvariance.
+
+required output: 
+1. P(sum = s), P(sum >= s) and P(doubles), each one as a fraction and as a decimal.
+2. The mean and the population variance of the 36 sums, next to the values returned by the statistics 
+functions.
+3. One comment line in your code : when d = 0, why is P(sum >= s) equal to 1?
+
+(c). Playing cards. A deck of 52 cards, every card a tuple(rank, suit).
+
+rules: build the deck in your code and find every chance by counting the cards, not by a formula.
+
+required output: 
+1. P(heart), P(king) and P(king or heart).
+2. The check P(king or heart) = P(king) + P(heart) - P(king of heart).
+3. The chance that the second card is a heart when the first card drawn was a heart and was not put back.
+
+Q2. Campus Map, BFS, DFS and All Paths.
+
+(a) Two ways to store the campus map:-
+	Store the map as 
+	(i) an adjacency list: a dicitonary in which every value is sorted list of neighbours, and 
+	(ii) a 9*9 adjacency matrix with a zones in this order: A,C,H,K,L,M,R,S,T.
+	Write the function neighbours_list(n) and neighbours_matrix(n).
+	Rules: build both of them in your code from the footpath list. Do not type them by hand.
+	Required output:-
+		1.The Degree of every zone.
+		2.The full 9*9 matrix.
+		3.Whether both functions give the same neighbours for all 9 zones.
+		4.The number of values that each way keeps in memory.
+		5.Two lines on memory and on lookup speed for this map.
+
+(b) BFS(Breadth First Search).  
+	from this start zone to your goal zone (see the variant tabel):-
+	Rules:- use collections. deque. Follow the neighbour Expansion Rule and the Accounting Rule given on page 1.
+	Required output:-
+		1.The visit order, level by level.
+		2.The path from start to goal.
+		3.The number of footpaths(edges)in this path.
+		4.The number of zones taken out of the queue.
+		5.The largest number of zones that waited in the queue at one moment.
+
+(c) DFS(Depth First Search) with recursion. 
+	from the same Start zone to the same goal zone.
+	Rules:- The function must call itself, and the neighbour Expansion Rule applies here also.
+	Required output:-
+		1.The DFS visit order.
+		2.The DFS path.
+		3.A note of 3 lines comparing this visit order and path with the BFS answer of part(b).
+
+(d) Every possible path.
+	Write all_paths(graph, node, goal, path) that finds every path from start to goal in which no zone comes twice.
+	Rules:- The function must call itself. Mark the two comments # BASE CASE and # RECURSIVE CASE in your code. count the calls by the Accounting Rule on page 1.
+	Required output:- 
+		1. Every path that was found.
+		2. The total numbers of paths.
+		3. The call count 
+		4. The shortest path and the longest path.
+		5. Wheter your shortest path has the same number of footpaths as the BFS path of part(b).
+
+Q3. Campus Rules and Forward Chaining. [10 Marks]:-
+
+Your program starts with some known facts and users the 12 rules below to find new facts. This is called forward chaining. 
+A rule can fire only when every condition of that rule is already a known fact, and then its conclusion becomes a new known fact.
+
+Store every rule as a tuple (rule number, (conditions), conclusion), for example (1,('fees_paid','id_card_issued'),'enrolled_student').
+	
+	Rule 		IF(All must be known) 				Then
+	
+	R1		fees_paid,id_card_issued			enrolled_student
+	R2		enrolled_student,attendance_75			exam_eligible
+	R3		enrolled_student,cgpa_8_plus			merit_Candidate
+	R4		merit_candidate,family_income_low		Scholarship_eligible
+	R5		enrolled_student,hostel_application		hostel_candicate
+	R6		hostel_candidate,no_disciplinary_case		Hostel_allotted
+	R7		hostel_allotted,mess_fees_paid			mess_access
+	R8		exam_eligible,no_library_dues			hall_ticket_issued
+	R9		Scholership_eligble,bank_verified		scholership_disbursed
+	R10		merit_candidate,research_intrest		research_lab_access
+	R11		hall_ticket_issued,lab_slip_signed		pritical_exam_allowed
+	R12		hostel_allotted,Sports_registration		sports_complex_pass
+
+
+FS1={fees_paid, id_card_issued, attendance_75, cgpa_8_plus, family_income_low, bank_verified, no_library_dues}.
+
+FS2={fees_paid, id_card_issued, Hostel_applicatoin, no_disciplinary_cae, mess_fee_paid, attendance_75, lab_slip_signed, sports_registration}
+and one extra fact EF. Choose EF from your d: if d mod 4 is 0 take no_libraray_dues, if 1 take family_income_low, if 2 take cgpa_8_plus, 
+if 3 takes research_intrest.
+
+Targets to check:- Scholarship_disbursed | Hall_ticket_issued | Practical_exam_allowed | mess_access
+
+(a) Forward chaining engine.[4 Marks] 
+	Run the engine on FS1 and on FS2.
+	Rules: in one cycle fire ony one rule -the lowset-numbered rule whose conditions are all known and whose conclusion is not known alread. 
+	Stop when no rule can fire.
+	Required output: A firing log for FS1 and a firing log for FS2, with four columns:
+	cycle number | rule that fired | its conditions | the new fact
+
+(b). what-if advisor.
+rules:for a missing target, add only one unused starting fact at a time and run the engine again.
+required output:
+1.for each of the four targets, with FS1 and with FS2: DERTIVED or NOT DERTIVED.
+2.for every NOT DERTIVED target: the single starting fact that would make it derivable, or the message 
+'needs 2 or more facts'.
+
+(c). report.
+required output:
+1. the rules that never fired, for FS1 and for FS2.
+2. the number of cycles the engine took before it stopped.
+3. one line: why is a rule allowed to fire only when its conclusion is new?
+
+Q4. Text Handling and a campus chatboat.
+
+(a). Working with text. Use this paragraph as the string P:
+'The central library opens at a 8 am. students must carry ID cards, and silence must be maintained in reading
+halls! books can be issued for 14 days; late retuens attract a fine of rs 2 per day. group study rooms can be
+booked online.'
+
+rules: you may use only lower(),replace(),split(),join(),len(), loops and a dictionary. no regex and no nltk.
+the punctuation marks must be removed with string.punctuation.
+
+required output:
+1. the clean text: small letters, no punctuation.
+2. the total number of words, the number of different words, and the average word length (2 digits after the point).
+3. the 3 words with the highest count. if two words have the same count, the alphabetically first onr comes first.
+4. all the different words whose length is exactly L = 4 + (d mod 5), in alphabetical order.
+5. the first 8 words joined into the onr title case sentence.
+
+Campus FAQ bank : 
+
+D1: What are the library opening hours and weekend timings?
+D2: How do I pay semester tution fees and get fee receipt?
+D3: How do I apply for a hostel room and what are the hostel rules?
+D4: How can I connect to the campus WI-FI network?
+D5: Where can I get a bus pass and what are the college bus routes?
+D6: Which scholarships are available and how do I apply?
+
+Test queries : 
+q1: 'library hours on weekend' | q2: 'Is there WI-FI in the hostel' | q3: 'bus pass charges' | q4: 'cafeteria
+menu today' | q5: 'how do i apply for a hostel room'
+
+(b). chatboat version 1 - keyword matching.
+
+rules: use the dictionary {'timing':D1, 'fee':D2, 'hostel':D3, 'wifi':D4, 'bus':D5, 'scholarship':D6} and check 
+the keywords in exactly this order with the in operator. the first keyword that matches wins. if no keyword 
+matches, the bot gives a fallback reply.
+required output: for q1 to q5, the FAQ that the bot returns.
+
+(c). chatbot version 2 - TF-IDF.
+TF-IDF turns every sentence into numbers, so the bot can match a question even when the words are not the
+same. cosine similarity tells how close two sentences are: near 1 means very close, 0 means nothing common.
+
+rules: use tfidVectorizer(stop_words='english') on D1 to D6 and answer by cosine similarity. the threshold is
+tau = 0.10 + 0.05 * (d mod 3); below it the bot gives the fallback reply. a question with no common word gives
+an all-zero vector, and your program must not crash on it.
+
+required output:
+1. a table for q1 to q5 with four columns: answer of the keyword bot | answer of the TF-IDF bot | highest similarity |
+which bot is correct.
+2. three lines: in which questins was TF-IDF better and why did the keyword bot fail there?
+

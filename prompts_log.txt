@@ -1,0 +1,59 @@
+================================================================================
+PROMPTS LOG — Set 1 (CampusBot: Smart University Campus & Library Assistant)
+Candidate Enrolment No.: 24004500210305
+Variant Digit (d): 5
+Files Submitted: Set1_24004500210305.ipynb, prompts_log.txt
+================================================================================
+
+[Prompt 1]
+you must know you are ai/ml engineer that have 10 years of experiance
+
+[Prompt 2]
+today i have ai tool based ai subject exam so i give all questions and instruction
+
+[Prompt 3]
+important Candidate instructions
+1. Your varient digit is the last digit of your enrolment number. Ex : if your enrolment number ends with ...457, then d = 7. write your d in the box above and in the first line of your notebook file. every answer must be solved with your own d. an answer solved with any other d gets 0 marks.
+2. AI tools are allowed. you must submit two files : Set1_<EnrolNo>.ipynb and prompts_log.txt. if the prompt prompts_log is missing, you can get 50% of the marks.
+3. The rules written in this paper (expansion order, tie - breaking, accounting rule) are final. if the Ai tool gives you code that works in some other way, you must correct it. code that does not follow not follow these rules gets 0 marks.
+4. Every comparison, note and table in your answer must use the output that your own program printed.
+
+[Prompt 4]
+enrolment is 24004500210305
+
+[Prompt 5]
+Act as an expert AI problem-solving assistant.
+I will provide a problem that may be complex or unfamiliar.
+1. Analyze the entire problem and identify the goal, inputs, constraints, and hidden conditions.
+2. Choose the most suitable algorithm or approach and explain why.
+3. Develop the solution logic before producing the final answer.
+4. Solve the problem using the given data. Do not invent missing information; state any necessary assumptions.
+5. If coding is required, provide complete working code with comments.
+6. If a trace is required, show every iteration and all relevant data structures.
+7. Verify the result against every condition in the question. Correct any mistakes you find.
+8. Present the final answer in simple language, in an exam-ready format.
+If essential information is missing, ask a concise clarification question. Otherwise, solve the problem with minimal additional input.
+
+[Prompt 6]
+Scenario: CampusBot -- Smart University Campus & Library Assistant
+(Full scenario, 9 zones, 11 undirected footpaths, Neighbour Expansion Rule, Accounting Rule, Variant Table d=0..9, and worked example for d=7 provided.)
+
+[Prompt 7]
+Q1. student marks, dice and playing cards (Q1a, Q1b, Q1c provided.)
+
+[Prompt 8]
+Q2 (a, b, c, d), Q3 (a, b, c), and Q4 (a, b, c) provided.
+
+[Prompt 9 — Clarification Confirmed]
+Confirmed Q1(a) missing grade band 55 to 69 = B (and 40 to 54 = C), and Q4(a) paragraph P wording ("opens at 8 am.", "late returns").
+
+================================================================================
+VERIFICATION & PAPER-RULE ALIGNMENT NOTES
+- Confirmed d = 5 throughout all 6 variant-dependent places:
+  1) Q1(a) 11th student mark = 40 + (5 * 5) = 65; no sum(), max(), min(), or pandas used.
+  2) Q1(b) s = 5 + 2 = 7; all 36 dice outcomes generated and counted explicitly; loop mean & pvariance compared against statistics.mean and statistics.pvariance.
+  3) Q2 Start = S, Goal = C; alphabetical neighbour expansion enforced in adjacency list, matrix, BFS, recursive DFS, and all_paths; BFS counts popped zones including goal (checked on pop); all_paths counts every recursive call including base-case goal calls.
+  4) Q3 d mod 4 = 1 -> EF = 'family_income_low'; lowest-numbered eligible rule with new conclusion fires (one per cycle).
+  5) Q4(a) L = 4 + (5 mod 5) = 4; punctuation stripped using string.punctuation without regex/nltk.
+  6) Q4(c) tau = 0.10 + 0.05 * (5 mod 3) = 0.20; TfidfVectorizer(stop_words='english') + cosine_similarity with all-zero vector guard.
+================================================================================
